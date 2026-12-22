@@ -18,7 +18,7 @@
   </script>
 
   <style>
-    :root { --bg:#faf9f7; --surface:#fff; --text:#1c1c1c; --muted:#6b6b6b; --accent:#bfa268; --border:#e8e4df; --radius:.5rem; --shadow:0 4px 20px rgba(0,0,0,.04); --max-width:72rem; --header-height:7rem; --font:'Montserrat',system-ui,sans-serif; }
+    :root { --bg:#faf9f7; --surface:#fff; --text:#1c1c1c; --muted:#6b6b6b; --accent:#bfa268; --border:#e8e4df; --radius:.5rem; --shadow:0 4px 20px rgba(0,0,0,.04); --max-width:72rem; --header-height:4.5rem; --font:'Montserrat',system-ui,sans-serif; }
     * { box-sizing:border-box; margin:0; padding:0; }
     html { scroll-behavior:smooth; }
     body { display:flex; flex-direction:column; min-height:100vh; background:var(--bg); color:var(--text); font-family:var(--font); line-height:1.6; }
@@ -35,7 +35,7 @@
     .header { position:sticky; top:0; z-index:100; height:var(--header-height); overflow:hidden; background:rgba(250,249,247,.96); backdrop-filter:blur(10px); }
     .header__inner { display:flex; align-items:center; justify-content:space-between; height:100%; padding-right:.75rem; }
     .logo { display:flex; align-items:center; flex:1 1 auto; min-width:0; height:100%; padding-left:.75rem; overflow:hidden; }
-    .logo img { width:auto; height:7rem; max-width:none; transform:translateY(2px); }
+    .logo img { width:auto; height:4.5rem; max-width:none; transform:translateY(2px); }
     .menu-toggle { display:flex; flex-direction:column; justify-content:center; gap:6px; width:36px; height:36px; flex-shrink:0; border:0; background:transparent; }
     .menu-toggle span { display:block; width:100%; height:2px; background:var(--text); transition:transform .25s, opacity .25s; }
     .menu-toggle.is-active span:first-child { transform:translateY(8px) rotate(45deg); }
@@ -50,13 +50,13 @@
     .nav a:hover, .nav a.is-active { color:var(--accent); }
     .nav__divider { flex-shrink:0; width:2rem; height:1px; background:var(--border); }
 
-    .hero { position:relative; display:flex; align-items:center; justify-content:center; min-height:calc(100svh - var(--header-height)); overflow:hidden; text-align:center; }
+    .hero { position:relative; display:flex; align-items:center; justify-content:center; min-height:55svh; padding:2.5rem 0; overflow:hidden; text-align:center; }
     .hero__image, .hero__overlay { position:absolute; inset:0; }
     .hero__image { width:100%; height:100%; object-fit:cover; opacity:.4; }
     .hero__overlay { background:rgba(250,249,247,.35); }
     .hero__content { position:relative; z-index:1; width:90%; }
     .hero h1 { margin-bottom:1rem; line-height:1; }
-    .hero-logo { width:22vw; max-width:420px; min-width:180px; margin:0 auto; }
+    .hero-logo { width:16vw; max-width:260px; min-width:140px; margin:0 auto; }
     .hero p { max-width:40ch; margin:0 auto 2rem; font-size:clamp(1rem,2.5vw,1.25rem); }
 
     .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:.85rem 2rem; border:1px solid var(--text); background:var(--text); color:var(--surface); font-size:.8rem; font-weight:500; letter-spacing:.05em; text-align:center; text-transform:uppercase; transition:background .2s, color .2s; }
@@ -75,8 +75,8 @@
     .page-header h1, .contact-page h1 { margin-bottom:.75rem; font-size:clamp(2rem,5vw,3rem); }
     .breadcrumb { margin-bottom:1rem; color:var(--muted); font-size:.75rem; letter-spacing:.04em; text-transform:uppercase; }
 
-    .collections-preview__grid, .gallery-grid, .product-grid { display:grid; gap:1.25rem; grid-template-columns:minmax(0,1fr); }
-    .preview-card, .gallery-item, .product { overflow:hidden; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface); box-shadow:var(--shadow); }
+    .collections-preview__grid, .gallery-grid { display:grid; gap:1.25rem; grid-template-columns:minmax(0,1fr); }
+    .preview-card, .gallery-item { overflow:hidden; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface); box-shadow:var(--shadow); }
     .preview-card { transition:transform .2s; }
     .preview-card:hover, .gallery-item:hover { transform:translateY(-4px); }
     .preview-card__media, .gallery-item { aspect-ratio:1; overflow:hidden; background:#f0ede8; }
@@ -86,18 +86,15 @@
     .preview-card__title { font-size:1rem; font-weight:500; }
     .preview-card__meta { color:var(--muted); font-size:.8rem; }
 
-    /* Novo Doba carousels */
-    .slides { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
-    .slides::-webkit-scrollbar { display:none; }
-    .slide { flex:0 0 100%; display:flex; flex-direction:column; scroll-snap-align:start; text-align:center; }
-    .slide img { width:100%; aspect-ratio:1; object-fit:cover; background:#f0ede8; }
-    .slide__body { display:flex; flex-direction:column; align-items:center; gap:.35rem; padding:1.25rem; }
-    .slide h3 { font-size:1.1rem; font-weight:500; }
-    .slide p { color:var(--muted); margin-bottom:.5rem; }
-    .controls { display:flex; justify-content:center; align-items:center; gap:1rem; padding:0 0 1rem; font-size:.8rem; color:var(--muted); }
-    .controls button { width:44px; height:44px; border:1px solid var(--border); border-radius:50%; background:transparent; }
-    .controls button:disabled { opacity:.3; cursor:default; }
-    .more { margin-top:1.25rem; }
+    /* Product cards (Novo Doba and Wood Doba) */
+    .product-grid { display:grid; gap:.75rem; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .card { display:flex; flex-direction:column; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface); overflow:hidden; text-align:center; }
+    .card img { width:100%; aspect-ratio:1; object-fit:cover; background:#f0ede8; }
+    .card__body { display:flex; flex:1; flex-direction:column; align-items:center; gap:.25rem; padding:.75rem; }
+    .card h3 { font-size:.9rem; font-weight:500; }
+    .card p { color:var(--muted); font-size:.8rem; }
+    .card .btn { margin-top:auto; min-height:44px; padding:.4rem 1rem; font-size:.7rem; }
+    .card .availability { margin-top:auto; padding-top:.5rem; color:var(--text); font-weight:500; }
 
     .info-content { max-width:42rem; padding-bottom:4rem; }
     .info-content p, .info-content ul { margin-bottom:1rem; }
@@ -115,15 +112,19 @@
     .footer__copy { color:var(--muted); font-size:.8rem; }
 
     @media (min-width:640px) {
-      .collections-preview__grid, .gallery-grid, .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .collections-preview__grid, .gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .product-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
       .home-info__inner { flex-direction:row; justify-content:center; max-width:none; }
     }
     @media (min-width:768px) {
-      .logo img { height:8.5rem; }
+      .logo img { height:4.5rem; }
       .about__grid { grid-template-columns:1fr 1fr; gap:4rem; }
       .collections-preview__grid { grid-template-columns:repeat(3,1fr); }
     }
-    @media (min-width:1024px) { .gallery-grid { grid-template-columns:repeat(3,1fr); } }
+    @media (min-width:1024px) {
+      .gallery-grid { grid-template-columns:repeat(3,1fr); }
+      .product-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    }
     @media (prefers-reduced-motion:reduce) { * { transition:none !important; scroll-behavior:auto !important; } }
   </style>
 </head>
@@ -211,44 +212,80 @@
       </div>
 
       <div class="container section">
-        <!-- Edit the name (h3) and price (p) on each slide. The email subject updates automatically. -->
+        <!-- One card = one product. Edit the name and price; the email updates automatically. -->
         <div class="product-grid">
-
-          <!-- Carousel 1 -->
-          <article class="product">
-            <div class="slides">
-              <div class="slide"><img src="IMG_0151.jpeg" alt="Novo Doba piece 1"><div class="slide__body"><h3>Piece name 1</h3><p>00 KM</p><a class="btn inquiry" href="mailto:info@dobaobjects.com">Inquire by email</a></div></div>
-              <div class="slide"><img src="IMG_3057.jpeg" alt="Novo Doba piece 2"><div class="slide__body"><h3>Piece name 2</h3><p>00 KM</p><a class="btn inquiry" href="mailto:info@dobaobjects.com">Inquire by email</a></div></div>
+          <article class="card">
+            <img src="IMG_0151.jpeg" alt="Novo Doba piece 1" loading="lazy">
+            <div class="card__body">
+              <h3>Piece name 1</h3>
+              <p class="price">From 00 KM</p>
+              <a class="btn inquiry" href="mailto:info@dobaobjects.com">Inquire</a>
             </div>
           </article>
-
-          <!-- Carousel 2 -->
-          <article class="product">
-            <div class="slides">
-              <div class="slide"><img src="IMG_3346.jpeg" alt="Novo Doba piece 3"><div class="slide__body"><h3>Piece name 3</h3><p>00 KM</p><a class="btn inquiry" href="mailto:info@dobaobjects.com">Inquire by email</a></div></div>
-              <div class="slide"><img src="worry.jpeg" alt="Novo Doba piece 4"><div class="slide__body"><h3>Piece name 4</h3><p>00 KM</p><a class="btn inquiry" href="mailto:info@dobaobjects.com">Inquire by email</a></div></div>
+          <article class="card">
+            <img src="IMG_3057.jpeg" alt="Novo Doba piece 2" loading="lazy">
+            <div class="card__body">
+              <h3>Piece name 2</h3>
+              <p class="price">From 00 KM</p>
+              <a class="btn inquiry" href="mailto:info@dobaobjects.com">Inquire</a>
             </div>
           </article>
-
-          <!-- Carousel 3 -->
-          <article class="product">
-            <div class="slides">
-              <div class="slide"><img src="IMG_0944.jpeg" alt="Novo Doba piece 5"><div class="slide__body"><h3>Piece name 5</h3><p>00 KM</p><a class="btn inquiry" href="mailto:info@dobaobjects.com">Inquire by email</a></div></div>
-              <div class="slide"><img src="IMG_0945.jpeg" alt="Novo Doba piece 6"><div class="slide__body"><h3>Piece name 6</h3><p>00 KM</p><a class="btn inquiry" href="mailto:info@dobaobjects.com">Inquire by email</a></div></div>
+          <article class="card">
+            <img src="IMG_3346.jpeg" alt="Novo Doba piece 3" loading="lazy">
+            <div class="card__body">
+              <h3>Piece name 3</h3>
+              <p class="price">From 00 KM</p>
+              <a class="btn inquiry" href="mailto:info@dobaobjects.com">Inquire</a>
             </div>
           </article>
-
-          <!-- Carousel 4 -->
-          <article class="product">
-            <div class="slides">
-              <div class="slide"><img src="IMG_0946.jpeg" alt="Novo Doba piece 7"><div class="slide__body"><h3>Piece name 7</h3><p>00 KM</p><a class="btn inquiry" href="mailto:info@dobaobjects.com">Inquire by email</a></div></div>
-              <div class="slide"><img src="IMG_0947.jpeg" alt="Novo Doba piece 8"><div class="slide__body"><h3>Piece name 8</h3><p>00 KM</p><a class="btn inquiry" href="mailto:info@dobaobjects.com">Inquire by email</a></div></div>
+          <article class="card">
+            <img src="worry.jpeg" alt="Novo Doba piece 4" loading="lazy">
+            <div class="card__body">
+              <h3>Piece name 4</h3>
+              <p class="price">From 00 KM</p>
+              <a class="btn inquiry" href="mailto:info@dobaobjects.com">Inquire</a>
             </div>
           </article>
-        </div>
-
-        <div class="gallery-grid more">
-          <div class="gallery-item"><img src="IMG_0943.jpeg" alt="Novo Doba work 9"></div>
+          <article class="card">
+            <img src="IMG_0944.jpeg" alt="Novo Doba piece 5" loading="lazy">
+            <div class="card__body">
+              <h3>Piece name 5</h3>
+              <p class="price">From 00 KM</p>
+              <a class="btn inquiry" href="mailto:info@dobaobjects.com">Inquire</a>
+            </div>
+          </article>
+          <article class="card">
+            <img src="IMG_0945.jpeg" alt="Novo Doba piece 6" loading="lazy">
+            <div class="card__body">
+              <h3>Piece name 6</h3>
+              <p class="price">From 00 KM</p>
+              <a class="btn inquiry" href="mailto:info@dobaobjects.com">Inquire</a>
+            </div>
+          </article>
+          <article class="card">
+            <img src="IMG_0946.jpeg" alt="Novo Doba piece 7" loading="lazy">
+            <div class="card__body">
+              <h3>Piece name 7</h3>
+              <p class="price">From 00 KM</p>
+              <a class="btn inquiry" href="mailto:info@dobaobjects.com">Inquire</a>
+            </div>
+          </article>
+          <article class="card">
+            <img src="IMG_0947.jpeg" alt="Novo Doba piece 8" loading="lazy">
+            <div class="card__body">
+              <h3>Piece name 8</h3>
+              <p class="price">From 00 KM</p>
+              <a class="btn inquiry" href="mailto:info@dobaobjects.com">Inquire</a>
+            </div>
+          </article>
+          <article class="card">
+            <img src="IMG_0943.jpeg" alt="Novo Doba piece 9" loading="lazy">
+            <div class="card__body">
+              <h3>Piece name 9</h3>
+              <p class="price">From 00 KM</p>
+              <a class="btn inquiry" href="mailto:info@dobaobjects.com">Inquire</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -260,11 +297,40 @@
         <p class="page-header__desc">Wood Doba consists of one-of-one jewellery and objects created through individual material intervention. Once they are gone, they are gone.</p>
       </div>
       <div class="container section">
-        <div class="gallery-grid">
-          <div class="gallery-item"><img src="wood doba sculptural ring 0.4.jpeg" alt="Wood Doba work 1"></div>
-          <div class="gallery-item"><img src="wood doba sculptural 06.jpeg" alt="Wood Doba work 2"></div>
-          <div class="gallery-item"><img src="wood doba sculptural 03.jpeg" alt="Wood Doba work 3"></div>
-          <div class="gallery-item"><img src="wood doba sculptural 02.jpeg" alt="Wood Doba work 4"></div>
+        <!-- Edit the name, about text and availability of each piece -->
+        <div class="product-grid">
+          <article class="card">
+            <img src="wood doba sculptural ring 0.4.jpeg" alt="Wood Doba piece 1" loading="lazy">
+            <div class="card__body">
+              <h3>Piece name 1</h3>
+              <p>About this piece: write the story, materials and size here.</p>
+              <p class="availability">Available / Sold · Where: write the location here</p>
+            </div>
+          </article>
+          <article class="card">
+            <img src="wood doba sculptural 06.jpeg" alt="Wood Doba piece 2" loading="lazy">
+            <div class="card__body">
+              <h3>Piece name 2</h3>
+              <p>About this piece: write the story, materials and size here.</p>
+              <p class="availability">Available / Sold · Where: write the location here</p>
+            </div>
+          </article>
+          <article class="card">
+            <img src="wood doba sculptural 03.jpeg" alt="Wood Doba piece 3" loading="lazy">
+            <div class="card__body">
+              <h3>Piece name 3</h3>
+              <p>About this piece: write the story, materials and size here.</p>
+              <p class="availability">Available / Sold · Where: write the location here</p>
+            </div>
+          </article>
+          <article class="card">
+            <img src="wood doba sculptural 02.jpeg" alt="Wood Doba piece 4" loading="lazy">
+            <div class="card__body">
+              <h3>Piece name 4</h3>
+              <p>About this piece: write the story, materials and size here.</p>
+              <p class="availability">Available / Sold · Where: write the location here</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -397,34 +463,13 @@
     window.addEventListener('popstate', switchPage);
     switchPage();
 
-    // Email links filled in from each slide's name and price
-    document.querySelectorAll('.slide').forEach(slide => {
-      const name = slide.querySelector('h3').textContent;
-      const price = slide.querySelector('p')?.textContent;
+    // Email links filled in from each card’s name and price
+    document.querySelectorAll('#novo-doba .card').forEach(card => {
+      const name = card.querySelector('h3').textContent;
+      const price = card.querySelector('.price')?.textContent;
       const subject = encodeURIComponent('Inquiry: ' + name);
       const body = encodeURIComponent('Hello,\n\nI am interested in ' + name + (price ? ' (' + price + ')' : '') + '.\n\n');
-      slide.querySelector('.inquiry').href = 'mailto:info@dobaobjects.com?subject=' + subject + '&body=' + body;
-    });
-
-    // Carousels: swipe or use the arrows
-    document.querySelectorAll('.product').forEach(product => {
-      const track = product.querySelector('.slides');
-      const total = track.children.length;
-      product.insertAdjacentHTML('beforeend', '<div class="controls"><button type="button" aria-label="Previous slide">‹</button><span></span><button type="button" aria-label="Next slide">›</button></div>');
-      const [prev, next] = product.querySelectorAll('.controls button');
-      const count = product.querySelector('.controls span');
-      const current = () => track.clientWidth ? Math.round(track.scrollLeft / track.clientWidth) : 0;
-      function update() {
-        const i = current();
-        count.textContent = (i + 1) + ' / ' + total;
-        prev.disabled = i === 0;
-        next.disabled = i === total - 1;
-      }
-      const go = step => track.scrollTo({ left: (current() + step) * track.clientWidth, behavior: 'smooth' });
-      prev.addEventListener('click', () => go(-1));
-      next.addEventListener('click', () => go(1));
-      track.addEventListener('scroll', update);
-      update();
+      card.querySelector('.inquiry').href = 'mailto:info@dobaobjects.com?subject=' + subject + '&body=' + body;
     });
 
     document.getElementById('year').textContent = new Date().getFullYear();
