@@ -4,521 +4,139 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>doba.objects | Modern Objects</title>
-
+  <meta name="description" content="Solid metal and wood jewellery and objects, designed and made in Sarajevo.">
   <link rel="icon" href="2027 icon web.svg" type="image/svg+xml">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
+  <script>
+    // Lists every image that fails to load in the browser console (F12)
+    document.addEventListener('error', e => {
+      if (e.target.tagName === 'IMG') console.warn('Image not found:', e.target.getAttribute('src'));
+    }, true);
+  </script>
+
   <style>
-    :root {
-      --bg: #faf9f7;
-      --surface: #ffffff;
-      --text: #1c1c1c;
-      --muted: #6b6b6b;
-      --accent: #bfa268;
-      --border: #e8e4df;
-      --radius: .5rem;
-      --shadow: 0 4px 20px rgba(0, 0, 0, .04);
-      --max-width: 72rem;
-      --header-height: 7rem;
-      --font: 'Montserrat', system-ui, sans-serif;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font);
-      line-height: 1.6;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-      cursor: pointer;
-    }
-
-    .container {
-      width: 90%;
-      max-width: var(--max-width);
-      margin-inline: auto;
-    }
-
-    .section {
-      padding: 4rem 0;
-    }
-
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      height: var(--header-height);
-      overflow: hidden;
-      margin: 0;
-      padding: 0;
-      background: rgba(250, 249, 247, .96);
-      backdrop-filter: blur(10px);
-    }
-
-    .header__inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      padding: 0 .75rem 0 0;
-    }
-
-    .logo {
-      position: relative;
-      display: flex;
-      align-items: center;
-      flex: 1 1 auto;
-      min-width: 0;
-      height: 100%;
-      margin: 0;
-      padding: 0 0 0 .75rem;
-      overflow: hidden;
-    }
-
-    .logo img {
-      display: block;
-      width: auto;
-      height: 7rem;
-      max-width: none;
-      max-height: none;
-      object-fit: contain;
-      object-position: left center;
-      transform: translateY(2px);
-    }
-
-    .menu-toggle {
-      position: relative;
-      z-index: 102;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 6px;
-      width: 36px;
-      height: 36px;
-      margin-block: auto;
-      border: 0;
-      background: transparent;
-      flex-shrink: 0;
-    }
-
-    .menu-toggle span {
-      display: block;
-      width: 100%;
-      height: 2px;
-      background: var(--text);
-      transition: transform .25s ease, opacity .25s ease;
-    }
-
-    .menu-toggle.is-active span:first-child {
-      transform: translateY(8px) rotate(45deg);
-    }
-
-    .menu-toggle.is-active span:nth-child(2) {
-      opacity: 0;
-    }
-
-    .menu-toggle.is-active span:last-child {
-      transform: translateY(-8px) rotate(-45deg);
-    }
-
-    .nav-backdrop {
-      position: fixed;
-      inset: 0;
-      visibility: hidden;
-      opacity: 0;
-      background: rgba(28, 28, 28, .5);
-      backdrop-filter: blur(6px);
-      transition: opacity .3s ease, visibility .3s ease;
-      z-index: 98;
-    }
-
-    .nav-backdrop.is-open {
-      visibility: visible;
-      opacity: 1;
-    }
-
-    .nav {
-      position: fixed;
-      inset: 0 0 0 auto;
-      z-index: 99;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      gap: 1.5rem;
-      width: min(100%, 22rem);
-      padding: 6rem 2.5rem 3rem;
-      border-left: 1px solid var(--border);
-      background: rgba(250, 249, 247, .98);
-      box-shadow: -12px 0 40px rgba(0, 0, 0, .12);
-      transform: translateX(100%);
-      transition: transform .3s ease;
-    }
-
-    .nav.is-open {
-      transform: translateX(0);
-    }
-
-    .nav a {
-      font-size: 1.1rem;
-      font-weight: 500;
-      letter-spacing: .05em;
-      text-transform: uppercase;
-    }
-
-    .nav a:hover,
-    .nav a.is-active {
-      color: var(--accent);
-    }
-
-    .nav__divider {
-      width: 2rem;
-      height: 1px;
-      background: var(--border);
-    }
-
-    main {
-      flex: 1;
-    }
-
-    .page {
-      display: none;
-    }
-
-    .page.is-active {
-      display: block;
-    }
-
-    .hero {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: calc(100svh - var(--header-height));
-      overflow: hidden;
-      text-align: center;
-    }
-    
-    .hero-title .hero-logo {
-      width: 22vw;
-      max-width: 420px;
-      min-width: 180px;
-      height: auto;
-      display: block;
-      margin: 0 auto;
-    }
-
-    .hero__image,
-    .hero__overlay {
-      position: absolute;
-      inset: 0;
-    }
-
-    .hero__image {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: .4;
-    }
-
-    .hero__overlay {
-      background: rgba(250, 249, 247, .35);
-    }
-
-    .hero__content {
-      position: relative;
-      z-index: 1;
-      width: 90%;
-    }
-
-    h1,
-    h2,
-    h3 {
-      font-family: var(--font);
-      font-weight: 400;
-      letter-spacing: -.02em;
-    }
-
-    .hero h1 {
-      margin-bottom: 1rem;
-      font-size: clamp(2.5rem, 10vw, 5.5rem);
-      font-weight: 300;
-      line-height: 1;
-    }
-
-    .hero p {
-      max-width: 40ch;
-      margin: 0 auto 2rem;
-      font-size: clamp(1rem, 2.5vw, 1.25rem);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      padding: .85rem 2rem;
-      border: 1px solid var(--text);
-      background: var(--text);
-      color: var(--surface);
-      font-size: .8rem;
-      font-weight: 500;
-      letter-spacing: .05em;
-      text-align: center;
-      text-transform: uppercase;
-      transition: background .2s ease, color .2s ease;
-    }
-
-    .btn:hover,
-    .btn:focus {
-      background: transparent;
-      color: var(--text);
-    }
-
-    .btn--ghost {
-      background: transparent;
-      color: var(--text);
-    }
-
-    .btn--ghost:hover,
-    .btn--ghost:focus {
-      background: var(--text);
-      color: var(--surface);
-    }
-
-    .about__grid {
-      display: grid;
-      align-items: center;
-      gap: 2.5rem;
-    }
-
-    .about__image {
-      aspect-ratio: 4 / 5;
-      overflow: hidden;
-      border-radius: var(--radius);
-      background: var(--border);
-    }
-
-    .about__image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .about h2,
-    .section > .container > h2 {
-      margin-bottom: 1rem;
-      font-size: clamp(1.75rem, 4vw, 2.5rem);
-    }
-
-    .about p,
-    .section__intro,
-    .page-header__desc {
-      color: var(--muted);
-    }
-
-    .about p {
-      margin-bottom: 1rem;
-    }
-
-    .page-header {
-      padding: 3.5rem 0 1.5rem;
-    }
-
-    .page-header h1 {
-      margin-bottom: .75rem;
-      font-size: clamp(2rem, 5vw, 3rem);
-    }
-
-    .breadcrumb {
-      margin-bottom: 1rem;
-      color: var(--muted);
-      font-size: .75rem;
-      letter-spacing: .04em;
-      text-transform: uppercase;
-    }
-
-    .collections-preview__grid,
-    .gallery-grid {
-      display: grid;
-      gap: 1.25rem;
-      grid-template-columns: 1fr;
-    }
-
-    .preview-card,
-    .gallery-item {
-      overflow: hidden;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--surface);
-      box-shadow: var(--shadow);
-    }
-
-    .preview-card {
-      transition: transform .2s ease, box-shadow .2s ease;
-    }
-
-    .preview-card:hover,
-    .gallery-item:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, .06);
-    }
-
-    .preview-card__media,
-    .gallery-item {
-      aspect-ratio: 1;
-      overflow: hidden;
-      background: #f0ede8;
-    }
-
-    .preview-card__media img,
-    .gallery-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .3s ease;
-    }
-
-    .gallery-item:hover img,
-    .preview-card:hover .preview-card__media img {
-      transform: scale(1.03);
-    }
-
-    .preview-card__body {
-      padding: 1.25rem;
-    }
-
-    .preview-card__title {
-      margin-bottom: .25rem;
-      font-size: 1rem;
-      font-weight: 500;
-    }
-
-    .preview-card__meta {
-      color: var(--muted);
-      font-size: .8rem;
-    }
-
-    .home-info {
-      padding: 1rem 0 4.5rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .home-info__inner {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      max-width: 36rem;
-      margin: auto;
-    }
-
-    .footer {
-      margin-top: auto;
-      padding: 2.5rem 0;
-      border-top: 1px solid var(--border);
-      text-align: center;
-    }
-
-    .footer__brand {
-      margin-bottom: .75rem;
-      font-size: 1.25rem;
-      font-weight: 500;
-      letter-spacing: .03em;
-    }
-
-    .footer__copy {
-      color: var(--muted);
-      font-size: .8rem;
-    }
-
-    @media (min-width: 640px) {
-      .collections-preview__grid,
-      .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .home-info__inner {
-        flex-direction: row;
-        justify-content: center;
-        max-width: none;
-      }
-
-      .home-info__inner .btn {
-        min-width: 16rem;
-      }
-    }
-
-    @media (min-width: 768px) {
-      .logo img {
-        height: 8.5rem;
-      }
-
-      .about__grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 4rem;
-      }
-
-      .collections-preview__grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .collections-preview__grid,
-      .gallery-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
+    :root { --bg:#faf9f7; --surface:#fff; --text:#1c1c1c; --muted:#6b6b6b; --accent:#bfa268; --border:#e8e4df; --radius:.5rem; --shadow:0 4px 20px rgba(0,0,0,.04); --max-width:72rem; --header-height:7rem; --font:'Montserrat',system-ui,sans-serif; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { display:flex; flex-direction:column; min-height:100vh; background:var(--bg); color:var(--text); font-family:var(--font); line-height:1.6; }
+    img { display:block; max-width:100%; }
+    a { color:inherit; text-decoration:none; }
+    button { font:inherit; color:inherit; cursor:pointer; }
+    .container { width:90%; max-width:var(--max-width); margin-inline:auto; }
+    .section { padding:4rem 0; }
+    main { flex:1; }
+    .page { display:none; }
+    .page.is-active { display:block; }
+    h1,h2,h3 { font-weight:400; letter-spacing:-.02em; }
+
+    .header { position:sticky; top:0; z-index:100; height:var(--header-height); overflow:hidden; background:rgba(250,249,247,.96); backdrop-filter:blur(10px); }
+    .header__inner { display:flex; align-items:center; justify-content:space-between; height:100%; padding-right:.75rem; }
+    .logo { display:flex; align-items:center; flex:1 1 auto; min-width:0; height:100%; padding-left:.75rem; overflow:hidden; }
+    .logo img { width:auto; height:7rem; max-width:none; transform:translateY(2px); }
+    .menu-toggle { display:flex; flex-direction:column; justify-content:center; gap:6px; width:36px; height:36px; flex-shrink:0; border:0; background:transparent; }
+    .menu-toggle span { display:block; width:100%; height:2px; background:var(--text); transition:transform .25s, opacity .25s; }
+    .menu-toggle.is-active span:first-child { transform:translateY(8px) rotate(45deg); }
+    .menu-toggle.is-active span:nth-child(2) { opacity:0; }
+    .menu-toggle.is-active span:last-child { transform:translateY(-8px) rotate(-45deg); }
+
+    .nav-backdrop { position:fixed; inset:0; z-index:98; visibility:hidden; opacity:0; background:rgba(28,28,28,.5); backdrop-filter:blur(6px); transition:opacity .3s, visibility .3s; }
+    .nav-backdrop.is-open { visibility:visible; opacity:1; }
+    .nav { position:fixed; inset:var(--header-height) 0 0 auto; z-index:99; display:flex; flex-direction:column; align-items:flex-start; justify-content:safe center; gap:1.5rem; width:min(100%,22rem); padding:2rem 2.5rem; overflow-y:auto; border-left:1px solid var(--border); background:rgba(250,249,247,.98); box-shadow:-12px 0 40px rgba(0,0,0,.12); transform:translateX(100%); visibility:hidden; transition:transform .3s, visibility .3s; }
+    .nav.is-open { transform:translateX(0); visibility:visible; }
+    .nav a { font-size:1.1rem; font-weight:500; letter-spacing:.05em; text-transform:uppercase; }
+    .nav a:hover, .nav a.is-active { color:var(--accent); }
+    .nav__divider { flex-shrink:0; width:2rem; height:1px; background:var(--border); }
+
+    .hero { position:relative; display:flex; align-items:center; justify-content:center; min-height:calc(100svh - var(--header-height)); overflow:hidden; text-align:center; }
+    .hero__image, .hero__overlay { position:absolute; inset:0; }
+    .hero__image { width:100%; height:100%; object-fit:cover; opacity:.4; }
+    .hero__overlay { background:rgba(250,249,247,.35); }
+    .hero__content { position:relative; z-index:1; width:90%; }
+    .hero h1 { margin-bottom:1rem; line-height:1; }
+    .hero-logo { width:22vw; max-width:420px; min-width:180px; margin:0 auto; }
+    .hero p { max-width:40ch; margin:0 auto 2rem; font-size:clamp(1rem,2.5vw,1.25rem); }
+
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:.85rem 2rem; border:1px solid var(--text); background:var(--text); color:var(--surface); font-size:.8rem; font-weight:500; letter-spacing:.05em; text-align:center; text-transform:uppercase; transition:background .2s, color .2s; }
+    .btn:hover, .btn:focus-visible { background:transparent; color:var(--text); }
+    .btn--ghost { background:transparent; color:var(--text); }
+    .btn--ghost:hover, .btn--ghost:focus-visible { background:var(--text); color:var(--surface); }
+
+    .about__grid { display:grid; align-items:center; gap:2.5rem; }
+    .about__image { aspect-ratio:4/5; overflow:hidden; border-radius:var(--radius); background:var(--border); }
+    .about__image img { width:100%; height:100%; object-fit:cover; }
+    .about h2, .section > .container > h2 { margin-bottom:1rem; font-size:clamp(1.75rem,4vw,2.5rem); }
+    .about p, .section__intro, .page-header__desc { color:var(--muted); }
+    .about p { margin-bottom:1rem; }
+    .section__intro { margin-bottom:1.5rem; }
+    .page-header { padding:3.5rem 0 1.5rem; }
+    .page-header h1, .contact-page h1 { margin-bottom:.75rem; font-size:clamp(2rem,5vw,3rem); }
+    .breadcrumb { margin-bottom:1rem; color:var(--muted); font-size:.75rem; letter-spacing:.04em; text-transform:uppercase; }
+
+    .collections-preview__grid, .gallery-grid, .product-grid { display:grid; gap:1.25rem; grid-template-columns:minmax(0,1fr); }
+    .preview-card, .gallery-item, .product { overflow:hidden; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface); box-shadow:var(--shadow); }
+    .preview-card { transition:transform .2s; }
+    .preview-card:hover, .gallery-item:hover { transform:translateY(-4px); }
+    .preview-card__media, .gallery-item { aspect-ratio:1; overflow:hidden; background:#f0ede8; }
+    .preview-card__media img, .gallery-item img { width:100%; height:100%; object-fit:cover; transition:transform .3s; }
+    .gallery-item:hover img, .preview-card:hover img { transform:scale(1.03); }
+    .preview-card__body { padding:1.25rem; }
+    .preview-card__title { font-size:1rem; font-weight:500; }
+    .preview-card__meta { color:var(--muted); font-size:.8rem; }
+
+    /* Novo Doba carousels */
+    .slides { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
+    .slides::-webkit-scrollbar { display:none; }
+    .slide { flex:0 0 100%; display:flex; flex-direction:column; scroll-snap-align:start; text-align:center; }
+    .slide img { width:100%; aspect-ratio:1; object-fit:cover; background:#f0ede8; }
+    .slide__body { display:flex; flex-direction:column; align-items:center; gap:.35rem; padding:1.25rem; }
+    .slide h3 { font-size:1.1rem; font-weight:500; }
+    .slide p { color:var(--muted); margin-bottom:.5rem; }
+    .controls { display:flex; justify-content:center; align-items:center; gap:1rem; padding:0 0 1rem; font-size:.8rem; color:var(--muted); }
+    .controls button { width:44px; height:44px; border:1px solid var(--border); border-radius:50%; background:transparent; }
+    .controls button:disabled { opacity:.3; cursor:default; }
+    .more { margin-top:1.25rem; }
+
+    .info-content { max-width:42rem; padding-bottom:4rem; }
+    .info-content p, .info-content ul { margin-bottom:1rem; }
+    .info-content ul { padding-left:1.25rem; }
+    .info-content li { margin-bottom:.5rem; }
+    .info-content h2 { margin-bottom:.75rem; font-size:1.5rem; }
+    .info-content hr { margin:2rem 0; border:0; border-top:1px solid var(--border); }
+    .care-label { display:block; font-weight:500; }
+    .contact-page { padding:4rem 0; }
+
+    .home-info { padding:2rem 0 4.5rem; border-top:1px solid var(--border); }
+    .home-info__inner { display:flex; flex-direction:column; gap:1rem; max-width:36rem; }
+    .footer { padding:2.5rem 0; border-top:1px solid var(--border); text-align:center; }
+    .footer__brand { margin-bottom:.75rem; font-size:1.25rem; font-weight:500; }
+    .footer__copy { color:var(--muted); font-size:.8rem; }
+
+    @media (min-width:640px) {
+      .collections-preview__grid, .gallery-grid, .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .home-info__inner { flex-direction:row; justify-content:center; max-width:none; }
+    }
+    @media (min-width:768px) {
+      .logo img { height:8.5rem; }
+      .about__grid { grid-template-columns:1fr 1fr; gap:4rem; }
+      .collections-preview__grid { grid-template-columns:repeat(3,1fr); }
+    }
+    @media (min-width:1024px) { .gallery-grid { grid-template-columns:repeat(3,1fr); } }
+    @media (prefers-reduced-motion:reduce) { * { transition:none !important; scroll-behavior:auto !important; } }
   </style>
 </head>
 
 <body>
   <header class="header">
     <div class="header__inner">
-      <a href="#home" class="logo" data-link aria-label="Go to home">
-        <img src="2027 icon.svg" alt="doba.objects logo">
-      </a>
-
-      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <a href="#home" class="logo" data-link aria-label="Go to home"><img src="2027 icon.svg" alt="doba.objects logo"></a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </header>
 
   <div class="nav-backdrop" aria-hidden="true"></div>
-
   <nav class="nav" aria-label="Main navigation">
     <a href="#home" data-link>Home</a>
     <div class="nav__divider"></div>
@@ -537,22 +155,16 @@
       <section class="hero">
         <img class="hero__image" src="doba background 2.jpg" alt="">
         <div class="hero__overlay"></div>
-
         <div class="hero__content">
-          <h1 class="hero-title">
-            <img src="logotext.svg" alt="doba objects" class="hero-logo">
-          </h1>
+          <h1><img src="logotext.svg" alt="doba objects" class="hero-logo"></h1>
           <p>Objects shaped for everyday expression.</p>
-          <a href="#novo-doba" class="btn" data-link>Explore Collections</a>
+          <a href="#novo-doba" class="btn" data-link>Explore collections</a>
         </div>
       </section>
 
       <section class="section about">
         <div class="container about__grid">
-          <div class="about__image">
-            <img src="n1.jpg" alt="doba.objects studio jewellery">
-          </div>
-
+          <div class="about__image"><img src="n1.jpg" alt="doba.objects studio jewellery"></div>
           <div>
             <h2>About the brand</h2>
             <p>Doba Objects creates refined, wearable pieces for people who appreciate quiet detail. Every item is designed with intention, balancing minimal form with lasting material.</p>
@@ -565,37 +177,19 @@
       <section class="section">
         <div class="container">
           <h2>Collections</h2>
-          <p class="section__intro">Explore the Doba Objects world: signature essentials, limited seasonal releases, and gallery of works.</p>
-
+          <p class="section__intro">Explore the Doba Objects world: signature essentials, one-of-one pieces, and a gallery of works.</p>
           <div class="collections-preview__grid">
             <a href="#novo-doba" class="preview-card" data-link>
-              <div class="preview-card__media">
-                <img src="mirror pendant.jpeg" alt="Novo doba collection">
-              </div>
-              <div class="preview-card__body">
-                <h3 class="preview-card__title">Novo Doba</h3>
-                <p class="preview-card__meta">Timeless silhouettes in silver</p>
-              </div>
+              <div class="preview-card__media"><img src="mirror pendant.jpeg" alt="Novo Doba collection"></div>
+              <div class="preview-card__body"><h3 class="preview-card__title">Novo Doba</h3><p class="preview-card__meta">Timeless silhouettes in silver</p></div>
             </a>
-
             <a href="#limited" class="preview-card" data-link>
-              <div class="preview-card__media">
-                <img src="wood doba sculptural 0.3 ring.jpeg" alt="Limited collection">
-              </div>
-              <div class="preview-card__body">
-                <h3 class="preview-card__title">Wood Doba</h3>
-                <p class="preview-card__meta">One of one series of numbered collection</p>
-              </div>
+              <div class="preview-card__media"><img src="wood doba sculptural 0.3 ring.jpeg" alt="Wood Doba collection"></div>
+              <div class="preview-card__body"><h3 class="preview-card__title">Wood Doba</h3><p class="preview-card__meta">A numbered series of one-of-one pieces</p></div>
             </a>
-
             <a href="#bold" class="preview-card" data-link>
-              <div class="preview-card__media">
-                <img src="n1.jpg" alt="Gallery of Works">
-              </div>
-              <div class="preview-card__body">
-                <h3 class="preview-card__title">Gallery of Works</h3>
-                <p class="preview-card__meta">Visual archive of bold and archival pieces</p>
-              </div>
+              <div class="preview-card__media"><img src="n1.jpg" alt="Gallery of Works"></div>
+              <div class="preview-card__body"><h3 class="preview-card__title">Gallery of Works</h3><p class="preview-card__meta">Visual archive of bold and archival pieces</p></div>
             </a>
           </div>
         </div>
@@ -609,7 +203,6 @@
       </section>
     </section>
 
-    <!-- Novo Doba Section (Gallery Only) -->
     <section id="novo-doba" class="page">
       <div class="container page-header">
         <p class="breadcrumb"><a href="#home" data-link>Home</a> / Novo doba</p>
@@ -618,205 +211,148 @@
       </div>
 
       <div class="container section">
-        <div class="gallery-grid">
-          <div class="gallery-item">
-            <img src="IMG_0151.jpeg" alt="Novo Doba work 1">
-          </div>
-          <div class="gallery-item">
-            <img src="IMG_3057.jpeg" alt="Novo Doba work 2">
-          </div>
-          <div class="gallery-item">
-            <img src="IMG_3346.jpeg" alt="Novo Doba work 3">
-          </div>
-          <div class="gallery-item">
-            <img src="worry.jpeg" alt="Novo Doba work 4">
-          </div>
-          <div class="gallery-item">
-            <img src="IMG_0944.jpeg" alt="Novo Doba work 5">
-          </div>
-          <div class="gallery-item">
-            <img src="IMG_0945.jpeg" alt="Novo Doba work 6">
-          </div>
-          <div class="gallery-item">
-            <img src="IMG_0946.jpeg" alt="Novo Doba work 7">
-          </div>
-          <div class="gallery-item">
-            <img src="IMG_0947.jpeg" alt="Novo Doba work 8">
-          </div>
-          <div class="gallery-item">
-            <img src="IMG_0943.jpeg" alt="Novo Doba work 9">
-          </div>
+        <!-- Edit the name (h3) and price (p) on each slide. The email subject updates automatically. -->
+        <div class="product-grid">
+
+          <!-- Carousel 1 -->
+          <article class="product">
+            <div class="slides">
+              <div class="slide"><img src="IMG_0151.jpeg" alt="Novo Doba piece 1"><div class="slide__body"><h3>Piece name 1</h3><p>00 KM</p><a class="btn inquiry" href="mailto:info@dobaobjects.com">Inquire by email</a></div></div>
+              <div class="slide"><img src="IMG_3057.jpeg" alt="Novo Doba piece 2"><div class="slide__body"><h3>Piece name 2</h3><p>00 KM</p><a class="btn inquiry" href="mailto:info@dobaobjects.com">Inquire by email</a></div></div>
+            </div>
+          </article>
+
+          <!-- Carousel 2 -->
+          <article class="product">
+            <div class="slides">
+              <div class="slide"><img src="IMG_3346.jpeg" alt="Novo Doba piece 3"><div class="slide__body"><h3>Piece name 3</h3><p>00 KM</p><a class="btn inquiry" href="mailto:info@dobaobjects.com">Inquire by email</a></div></div>
+              <div class="slide"><img src="worry.jpeg" alt="Novo Doba piece 4"><div class="slide__body"><h3>Piece name 4</h3><p>00 KM</p><a class="btn inquiry" href="mailto:info@dobaobjects.com">Inquire by email</a></div></div>
+            </div>
+          </article>
+
+          <!-- Carousel 3 -->
+          <article class="product">
+            <div class="slides">
+              <div class="slide"><img src="IMG_0944.jpeg" alt="Novo Doba piece 5"><div class="slide__body"><h3>Piece name 5</h3><p>00 KM</p><a class="btn inquiry" href="mailto:info@dobaobjects.com">Inquire by email</a></div></div>
+              <div class="slide"><img src="IMG_0945.jpeg" alt="Novo Doba piece 6"><div class="slide__body"><h3>Piece name 6</h3><p>00 KM</p><a class="btn inquiry" href="mailto:info@dobaobjects.com">Inquire by email</a></div></div>
+            </div>
+          </article>
+
+          <!-- Carousel 4 -->
+          <article class="product">
+            <div class="slides">
+              <div class="slide"><img src="IMG_0946.jpeg" alt="Novo Doba piece 7"><div class="slide__body"><h3>Piece name 7</h3><p>00 KM</p><a class="btn inquiry" href="mailto:info@dobaobjects.com">Inquire by email</a></div></div>
+              <div class="slide"><img src="IMG_0947.jpeg" alt="Novo Doba piece 8"><div class="slide__body"><h3>Piece name 8</h3><p>00 KM</p><a class="btn inquiry" href="mailto:info@dobaobjects.com">Inquire by email</a></div></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="gallery-grid more">
+          <div class="gallery-item"><img src="IMG_0943.jpeg" alt="Novo Doba work 9"></div>
         </div>
       </div>
     </section>
 
-    <!-- Wood Doba Section (Gallery Only) -->
     <section id="limited" class="page">
       <div class="container page-header">
         <p class="breadcrumb"><a href="#home" data-link>Home</a> / Wood Doba</p>
         <h1>Wood Doba</h1>
-        <p class="page-header__desc">Wood Doba consists of one of one jewellery and objects created through individual material intervention. Once they are gone, they are gone.</p>
+        <p class="page-header__desc">Wood Doba consists of one-of-one jewellery and objects created through individual material intervention. Once they are gone, they are gone.</p>
       </div>
-
       <div class="container section">
         <div class="gallery-grid">
-          <div class="gallery-item">
-            <img src="wood doba sculptural ring 0.4.jpeg" alt="Wood Doba work 1">
-          </div>
-          <div class="gallery-item">
-            <img src="wood doba sculptural 06.jpeg" alt="Wood Doba work 2">
-          </div>
-          <div class="gallery-item">
-            <img src="wood doba sculptural 03.jpeg" alt="Wood Doba work 3">
-          </div>
-          <div class="gallery-item">
-            <img src="wood doba sculptural 02.jpeg" alt="Wood Doba work 4">
-          </div>
+          <div class="gallery-item"><img src="wood doba sculptural ring 0.4.jpeg" alt="Wood Doba work 1"></div>
+          <div class="gallery-item"><img src="wood doba sculptural 06.jpeg" alt="Wood Doba work 2"></div>
+          <div class="gallery-item"><img src="wood doba sculptural 03.jpeg" alt="Wood Doba work 3"></div>
+          <div class="gallery-item"><img src="wood doba sculptural 02.jpeg" alt="Wood Doba work 4"></div>
         </div>
       </div>
     </section>
 
-    <!-- Gallery of Works Section -->
     <section id="bold" class="page">
       <div class="container page-header">
         <p class="breadcrumb"><a href="#home" data-link>Home</a> / Gallery of Works</p>
         <h1>Gallery of Works</h1>
         <p class="page-header__desc">A curated visual archive of sculptural objects, custom work and artistic studies.</p>
       </div>
-
       <div class="container section">
         <div class="gallery-grid">
-          <div class="gallery-item">
-            <img src="n1.jpg" alt="Gallery work 1">
-          </div>
-          <div class="gallery-item">
-            <img src="doba necklace one of one.jpeg" alt="Gallery work 2">
-          </div>
-          <div class="gallery-item">
-            <img src="wood doba sculptural scorpio.jpeg" alt="Gallery work 2">
-          </div>
-        <div class="gallery-item">
-            <img src="wood doba set.jpeg" alt="Gallery work 2">
-          </div>
-         <div class="gallery-item">
-            <img src="wood doba 01.jpeg" alt="Gallery work 2">
-          </div>
-      <div class="gallery-item">
-            <img src="wood doba 02.jpeg" alt="Gallery work 2">
-          </div>
-       <div class="gallery-item">
-            <img src="wood doba 03.jpeg" alt="Gallery work 2">
-          </div>
-       <div class="gallery-item">
-            <img src="vera ring.jpeg" alt="Gallery work 2">
-          </div>
-       <div class="gallery-item">
-            <img src="sjw9.jpg" alt="Gallery work 2">
-          </div>
-            <div class="gallery-item">
-            <img src="signet orchid.jpeg" alt="Gallery work 2">
-          </div>
-             <div class="gallery-item">
-            <img src="lasta duo pendant.jpeg" alt="Gallery work 2">
-          </div>
-             <div class="gallery-item">
-            <img src="lasta duo pendant back.jpeg" alt="Gallery work 2">
-          </div>
-             <div class="gallery-item">
-            <img src="lasta duo pendant silver.jpeg" alt="Gallery work 2">
-          </div>
-             <div class="gallery-item">
-            <img src="lasta duo pendant gold.jpeg" alt="Gallery work 2">
-          </div>
-             <div class="gallery-item">
-            <img src="custom.jpg" alt="Gallery work 2">
-          </div>
+          <div class="gallery-item"><img src="n1.jpg" alt="Gallery work 1"></div>
+          <div class="gallery-item"><img src="doba necklace one of one.jpeg" alt="Gallery work 2"></div>
+          <div class="gallery-item"><img src="wood doba sculptural scorpio.jpeg" alt="Gallery work 3"></div>
+          <div class="gallery-item"><img src="wood doba set.jpeg" alt="Gallery work 4"></div>
+          <div class="gallery-item"><img src="wood doba 01.jpeg" alt="Gallery work 5"></div>
+          <div class="gallery-item"><img src="wood doba 02.jpeg" alt="Gallery work 6"></div>
+          <div class="gallery-item"><img src="wood doba 03.jpeg" alt="Gallery work 7"></div>
+          <div class="gallery-item"><img src="vera ring.jpeg" alt="Gallery work 8"></div>
+          <div class="gallery-item"><img src="sjw9.jpg" alt="Gallery work 9"></div>
+          <div class="gallery-item"><img src="signet orchid.jpeg" alt="Gallery work 10"></div>
+          <div class="gallery-item"><img src="lasta duo pendant.jpeg" alt="Gallery work 11"></div>
+          <div class="gallery-item"><img src="lasta duo pendant back.jpeg" alt="Gallery work 12"></div>
+          <div class="gallery-item"><img src="lasta duo pendant silver.jpeg" alt="Gallery work 13"></div>
+          <div class="gallery-item"><img src="lasta duo pendant gold.jpeg" alt="Gallery work 14"></div>
+          <div class="gallery-item"><img src="custom.jpg" alt="Gallery work 15"></div>
+        </div>
       </div>
     </section>
 
-    <section id="studio" class="page info-page">
+    <section id="studio" class="page">
       <div class="container page-header">
         <p class="breadcrumb"><a href="#home" data-link>Home</a> / Studio</p>
         <h1>Studio Structure & Production</h1>
         <p class="page-header__desc">How our pieces are brought to life with intention and care.</p>
       </div>
       <div class="container">
-                <div class="info-content">
+        <div class="info-content">
           <p>Doba Objects operates as a small independent studio producing wearable objects. All design and production take place in Sarajevo under the direction of a single designer-maker.</p>
-
           <p>The studio works across three collections:</p>
-
           <ul>
-            <li><strong>Novo Doba</strong> Wax carved pieces, cast in solid metal. These designs are repeatable and made to order.</li>
-            <li><strong>Wood Doba</strong> Pieces in ebony wood or wood combined with silver, stones etc. Each piece is designed and finished individually. One of one. Once a Limited piece is sold, that specific design is not repeated.</li>
-            <li><strong>Gallery of works</strong> Larger sculptural pieces produced in bigger scale, one at a time. Experimental pieces and one of ones.</li>
+            <li><strong>Novo Doba:</strong> Wax-carved pieces, cast in solid metal. These designs are repeatable and made to order.</li>
+            <li><strong>Wood Doba:</strong> Pieces in ebony wood, or wood combined with silver, stones etc. Each piece is designed and finished individually. One of one. Once a Wood Doba piece is sold, that specific design is not repeated.</li>
+            <li><strong>Gallery of Works:</strong> Larger sculptural pieces produced on a bigger scale, one at a time. Experimental pieces and one-of-ones.</li>
           </ul>
-
           <p>No collection uses plating. All metal is solid. All wood is solid.</p>
-
           <hr>
-
           <h2>Ordering and production time</h2>
-          <p>All orders are produced individually. Production time depends on the collection and the current studio schedule. An estimated production window is communicated at the time of order along with material prices , advance payment etc..</p>
-
+          <p>All orders are produced individually. Production time depends on the collection and the current studio schedule. An estimated production window is communicated at the time of order, along with material prices, advance payment etc.</p>
           <hr>
-
           <h2>Custom work and commissions</h2>
           <p>The studio accepts a limited number of custom commissions each year. Scope, price, and timing are agreed in writing before work begins.</p>
-
           <hr>
-
           <h2>Material clarity</h2>
           <p>All pieces are either solid metal, solid wood, or a combination of solid metal and solid wood. The studio does not use plating or hollow forms to imitate weight. Natural variation in wood grain, minor casting marks, and hand finishing are part of the studio’s aesthetic and are not treated as defects.</p>
         </div>
       </div>
     </section>
 
-    <section id="care" class="page info-page">
+    <section id="care" class="page">
       <div class="container page-header">
         <p class="breadcrumb"><a href="#home" data-link>Home</a> / How to Care</p>
         <h1>How to Care</h1>
         <p class="page-header__desc">Simple preservation steps to maintain the finish of your pieces over time.</p>
       </div>
       <div class="container">
-                <div class="info-content">
+        <div class="info-content">
           <h2>Solid metal</h2>
           <p>Doba Objects metal pieces are solid throughout, not plated. Metal develops a natural patina through normal exposure to air and moisture.</p>
-
-          <span class="care-label">To clean</span>
-          <p>Use a soft polishing cloth for light tarnish. For deeper tarnish, use a standard polishing cloth or mild metal cleaning solution.</p>
-
-          <span class="care-label">To store</span>
-          <p>Keep pieces in a dry place away from direct humidity when not worn.</p>
-
-          <span class="care-label">To avoid</span>
-          <p>Avoid chlorine, perfume, and household cleaning chemicals applied directly to the piece.</p>
-
+          <p><span class="care-label">To clean</span>Use a soft polishing cloth for light tarnish. For deeper tarnish, use a standard polishing cloth or mild metal cleaning solution.</p>
+          <p><span class="care-label">To store</span>Keep pieces in a dry place away from direct humidity when not worn.</p>
+          <p><span class="care-label">To avoid</span>Avoid chlorine, perfume, and household cleaning chemicals applied directly to the piece.</p>
           <hr>
-
           <h2>Solid wood</h2>
           <p>Wood pieces are solid wood, not veneered or laminated. Grain, density, and tone vary naturally from piece to piece.</p>
-
-          <span class="care-label">To clean</span>
-          <p>Wipe gently with a dry, soft cloth after wear. Avoid water and soap. To bring back the shine of wood, after prolonged use, apply small amount of natural oils such as olive oil on its surface.</p>
-
-          <span class="care-label">To store</span>
-          <p>Keep away from prolonged direct sunlight and extreme heat, cold or humidity.</p>
-
-          <span class="care-label">To avoid</span>
-          <p>Do not submerge in water or wear while swimming or showering.</p>
+          <p><span class="care-label">To clean</span>Wipe gently with a dry, soft cloth after wear. Avoid water and soap. To bring back the shine of the wood after prolonged use, apply a small amount of natural oil, such as olive oil, to its surface.</p>
+          <p><span class="care-label">To store</span>Keep away from prolonged direct sunlight and extreme heat, cold or humidity.</p>
+          <p><span class="care-label">To avoid</span>Do not submerge in water or wear while swimming or showering.</p>
         </div>
       </div>
     </section>
 
-
     <section id="contact" class="page contact-page">
       <div class="container">
         <h1>Contact</h1>
-        <p class="section__intro">For inquiries, custom commissions, or questions, reach out directly via email or our contact form.</p>
-        <div style="margin-top: 2rem;">
-          <a href="mailto:info@dobaobjects.com" class="btn">Send an Email</a>
-        </div>
+        <p class="section__intro">For inquiries, custom commissions, or questions, reach out directly via email at info@dobaobjects.com.</p>
+        <a href="mailto:info@dobaobjects.com" class="btn">Send an email</a>
       </div>
     </section>
   </main>
@@ -824,69 +360,74 @@
   <footer class="footer">
     <div class="container">
       <p class="footer__brand">doba.objects</p>
-      <p class="footer__copy">&copy; 2026 doba.objects. All rights reserved.</p>
+      <p class="footer__copy">&copy; <span id="year">2026</span> doba.objects. All rights reserved.</p>
     </div>
   </footer>
 
   <script>
-    // Simple SPA Navigation Toggle Script
     const menuToggle = document.querySelector('.menu-toggle');
     const nav = document.querySelector('.nav');
     const navBackdrop = document.querySelector('.nav-backdrop');
-
-    function toggleMenu() {
-      menuToggle.classList.toggle('is-active');
-      nav.classList.toggle('is-open');
-      navBackdrop.classList.toggle('is-open');
-    }
-
-    menuToggle.addEventListener('click', toggleMenu);
-    navBackdrop.addEventListener('click', toggleMenu);
-
-    const links = document.querySelectorAll('[data-link]');
     const pages = document.querySelectorAll('.page');
 
-    function switchPage(hash) {
-      const targetId = hash ? hash.substring(1) : 'home';
-      let matched = false;
+    function setMenu(open) {
+      menuToggle.classList.toggle('is-active', open);
+      nav.classList.toggle('is-open', open);
+      navBackdrop.classList.toggle('is-open', open);
+      menuToggle.setAttribute('aria-expanded', open);
+      menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+    menuToggle.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
+    navBackdrop.addEventListener('click', () => setMenu(false));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-      pages.forEach(page => {
-        if (page.id === targetId) {
-          page.classList.add('is-active');
-          matched = true;
-        } else {
-          page.classList.remove('is-active');
-        }
-      });
+    function switchPage() {
+      let id = location.hash.slice(1);
+      if (![...pages].some(p => p.id === id)) id = 'home';
+      pages.forEach(p => p.classList.toggle('is-active', p.id === id));
+      nav.querySelectorAll('a').forEach(a => a.classList.toggle('is-active', a.hash === '#' + id));
+      setMenu(false);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+    document.querySelectorAll('[data-link]').forEach(link => link.addEventListener('click', e => {
+      e.preventDefault();
+      history.pushState(null, '', link.hash);
+      switchPage();
+    }));
+    window.addEventListener('popstate', switchPage);
+    switchPage();
 
-      if (!matched) {
-        document.getElementById('home').classList.add('is-active');
+    // Email links filled in from each slide's name and price
+    document.querySelectorAll('.slide').forEach(slide => {
+      const name = slide.querySelector('h3').textContent;
+      const price = slide.querySelector('p')?.textContent;
+      const subject = encodeURIComponent('Inquiry: ' + name);
+      const body = encodeURIComponent('Hello,\n\nI am interested in ' + name + (price ? ' (' + price + ')' : '') + '.\n\n');
+      slide.querySelector('.inquiry').href = 'mailto:info@dobaobjects.com?subject=' + subject + '&body=' + body;
+    });
+
+    // Carousels: swipe or use the arrows
+    document.querySelectorAll('.product').forEach(product => {
+      const track = product.querySelector('.slides');
+      const total = track.children.length;
+      product.insertAdjacentHTML('beforeend', '<div class="controls"><button type="button" aria-label="Previous slide">‹</button><span></span><button type="button" aria-label="Next slide">›</button></div>');
+      const [prev, next] = product.querySelectorAll('.controls button');
+      const count = product.querySelector('.controls span');
+      const current = () => track.clientWidth ? Math.round(track.scrollLeft / track.clientWidth) : 0;
+      function update() {
+        const i = current();
+        count.textContent = (i + 1) + ' / ' + total;
+        prev.disabled = i === 0;
+        next.disabled = i === total - 1;
       }
-
-      window.scrollTo(0, 0);
-    }
-
-    links.forEach(link => {
-      link.addEventListener('click', (e) => {
-        const href = link.getAttribute('href');
-        if (href.startsWith('#')) {
-          e.preventDefault();
-          history.pushState(null, '', href);
-          switchPage(href);
-          if (nav.classList.contains('is-open')) {
-            toggleMenu();
-          }
-        }
-      });
+      const go = step => track.scrollTo({ left: (current() + step) * track.clientWidth, behavior: 'smooth' });
+      prev.addEventListener('click', () => go(-1));
+      next.addEventListener('click', () => go(1));
+      track.addEventListener('scroll', update);
+      update();
     });
 
-    window.addEventListener('popstate', () => {
-      switchPage(window.location.hash);
-    });
-
-    if (window.location.hash) {
-      switchPage(window.location.hash);
-    }
+    document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
