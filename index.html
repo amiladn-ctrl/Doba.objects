@@ -22,6 +22,10 @@
     * { box-sizing:border-box; margin:0; padding:0; }
     html { scroll-behavior:smooth; }
     body { display:flex; flex-direction:column; min-height:100vh; background:var(--bg); color:var(--text); font-family:var(--font); line-height:1.6; }
+
+    /* Background picture on every page. Change opacity to make it stronger or softer. */
+    body::before { content:""; position:fixed; top:0; left:0; width:100%; height:100vh; height:100lvh; z-index:-1; pointer-events:none; background:url("doba background 2.jpg") center / cover no-repeat; opacity:.26; }
+
     img { display:block; max-width:100%; }
     a { color:inherit; text-decoration:none; }
     button { font:inherit; color:inherit; cursor:pointer; }
@@ -50,11 +54,8 @@
     .nav a:hover, .nav a.is-active { color:var(--accent); }
     .nav__divider { flex-shrink:0; width:2rem; height:1px; background:var(--border); }
 
-    .hero { position:relative; display:flex; align-items:center; justify-content:center; min-height:55svh; padding:2.5rem 0; overflow:hidden; text-align:center; }
-    .hero__image, .hero__overlay { position:absolute; inset:0; }
-    .hero__image { width:100%; height:100%; object-fit:cover; opacity:.4; }
-    .hero__overlay { background:rgba(250,249,247,.35); }
-    .hero__content { position:relative; z-index:1; width:90%; }
+    .hero { display:flex; align-items:center; justify-content:center; min-height:55svh; padding:2.5rem 0; text-align:center; }
+    .hero__content { width:90%; }
     .hero h1 { margin-bottom:1rem; line-height:1; }
     .hero-logo { width:16vw; max-width:260px; min-width:140px; margin:0 auto; }
     .hero p { max-width:40ch; margin:0 auto; font-size:clamp(1rem,2.5vw,1.25rem); }
@@ -153,8 +154,6 @@
   <main>
     <section id="home" class="page is-active">
       <section class="hero">
-        <img class="hero__image" src="doba background 2.jpg" alt="">
-        <div class="hero__overlay"></div>
         <div class="hero__content">
           <h1><img src="logotext.svg" alt="doba objects" class="hero-logo"></h1>
           <p>Objects shaped for everyday expression.</p>
@@ -289,6 +288,22 @@
               <p class="availability">TBA</p>
             </div>
           </article>
+          <article class="card">
+            <img src="wood doba new 1.jpeg" alt="Wood Doba piece 5" loading="lazy">
+            <div class="card__body">
+              <h3>Wood Doba Sculptural</h3>
+              <p>About this piece: The base is made from Ebony wood, with hand textures and silver beads.</p>
+              <p class="availability">TBA</p>
+            </div>
+          </article>
+          <article class="card">
+            <img src="wood doba new 2.jpeg" alt="Wood Doba piece 6" loading="lazy">
+            <div class="card__body">
+              <h3>Wood Doba Sculptural</h3>
+              <p>About this piece: The base is made from Ebony wood, with hand textures and silver beads.</p>
+              <p class="availability">TBA</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -311,9 +326,9 @@
           <div class="gallery-item"><img src="vera ring.jpeg" alt="Gallery work 8"></div>
           <div class="gallery-item"><img src="sjw9.jpg" alt="Gallery work 9"></div>
           <div class="gallery-item"><img src="signet orchid.jpeg" alt="Gallery work 10"></div>
-           <div class="gallery-item"><img src="IMG_3064.jpeg" alt="Gallery work 10"></div>
-           <div class="gallery-item"><img src="IMG_3055.jpeg" alt="Gallery work 10"></div>
-           <div class="gallery-item"><img src="sig 2.jpeg" alt="Gallery work 10"></div>
+          <div class="gallery-item"><img src="IMG_3064.jpeg" alt="Gallery work 10"></div>
+          <div class="gallery-item"><img src="IMG_3055.jpeg" alt="Gallery work 10"></div>
+          <div class="gallery-item"><img src="sig 2.jpeg" alt="Gallery work 10"></div>
           <div class="gallery-item"><img src="lasta duo pendant.jpeg" alt="Gallery work 11"></div>
           <div class="gallery-item"><img src="lasta duo pendant back.jpeg" alt="Gallery work 12"></div>
           <div class="gallery-item"><img src="mlm.jpeg" alt="Gallery work 13"></div>
@@ -322,7 +337,6 @@
           <div class="gallery-item"><img src="IMG_3143.jpeg" alt="Gallery work 15"></div>
           <div class="gallery-item"><img src="IMG_3131.jpeg" alt="Gallery work 15"></div>
           <div class="gallery-item"><img src="IMG_3070.jpeg" alt="Gallery work 15"></div>
-         
         </div>
       </div>
     </section>
